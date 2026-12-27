@@ -12,13 +12,17 @@ C5-P1 ① 1次元で「ぼかして、戻す」
 理論が一致することを、このスクリプトの確かめにする。
 
 実行:  .venv/bin/python p1/deconv_1d.py
-出力:  figures/p1_deconv_1d.png
+出力:  figures/p1_deconv_1d_ja.png(日本語)、figures/p1_deconv_1d_en.png(英語)
 """
 
 import os
 
 import matplotlib.pyplot as plt
 import numpy as np
+
+# 図のフォントは macOS のヒラギノ(日本語版も英語版も同じ)。マイナス記号が豆腐にならないようにする
+plt.rcParams["font.family"] = "Hiragino Sans"
+plt.rcParams["axes.unicode_minus"] = False
 
 # ============================================================
 # 条件(図にもそのまま書く)
@@ -30,7 +34,7 @@ NOISE_LEVELS = [0.01, 0.02, 0.03, 0.04, 0.05]   # ノイズ(観測の平均の�
 N_TRIALS = 5000         # 乱数で試す回数
 SEED = 0                # 乱数の種(同じ図が毎回出るように固定)
 
-FIG_PATH = os.path.join(os.path.dirname(__file__), "..", "figures", "p1_deconv_1d.png")
+FIG_PATH = os.path.join(os.path.dirname(__file__), "..", "figures", "p1_deconv_1d_{lang}.png")
 
 
 # ============================================================
@@ -192,43 +196,95 @@ def print_table(H, x, rng):
 # 図
 # ============================================================
 
-def plot(H, x, rng):
+# 図の文字。日本語版と英語版の2枚を出す
+TEXT = {
+    "ja": {
+        "original": "元の惑星 x",
+        "blurred": "ぼかした像 Hx(ノイズなし)",
+        "title_a": "(a) 元の惑星とぼかした像",
+        "pixel": "画素",
+        "observed": "観測 y",
+        "recovered": r"戻した地図 $H^{-1}y$",
+        "title_bcd": "({panel}) ノイズ {level:.0%}(誤差の理論値 σ = {err:.2f})",
+        "title_e": "(e) ぼかしの行列 H の特異値\n(各成分のノイズは 1/s 倍に膨らむ)",
+        "mode": "成分(なめらか → 細かい模様)",
+        "singular": "特異値 s",
+        "theory": r"理論 $\sigma\sqrt{\mathrm{tr}((H^{T}H)^{-1})/N}$",
+        "measured": "測定(1000回)",
+        "mean": "平均の明るさ(SNR_R = 1)",
+        "title_f": "(f) 戻した地図の誤差",
+        "noise_axis": "ノイズ(観測の平均の明るさに対する %)",
+        "error_axis": "誤差の標準偏差",
+        "suptitle": "1次元の逆算(フィルタなし) — {n}画素、ガウスのぼかし σ = {sigma}画素、"
+                    "条件数 {cond:.0f}、白色ガウスノイズ、乱数の種 {seed}",
+    },
+    "en": {
+        "original": "original x",
+        "blurred": "blurred Hx (no noise)",
+        "title_a": "(a) original and blurred",
+        "pixel": "pixel",
+        "observed": "observed y",
+        "recovered": r"recovered $H^{-1}y$",
+        "title_bcd": "({panel}) noise {level:.0%} (predicted error σ = {err:.2f})",
+        "title_e": "(e) singular values of H\n(noise in each mode is amplified by 1/s)",
+        "mode": "mode (smooth → fine)",
+        "singular": "singular value s",
+        "theory": r"theory $\sigma\sqrt{\mathrm{tr}((H^{T}H)^{-1})/N}$",
+        "measured": "measured (1000 trials)",
+        "mean": "mean brightness (SNR_R = 1)",
+        "title_f": "(f) error of the recovered map",
+        "noise_axis": "noise (% of mean observed brightness)",
+        "error_axis": "error std",
+        "suptitle": "1D deconvolution without regularization — {n} pixels, Gaussian blur σ = {sigma} px, "
+                    "cond(H) = {cond:.0f}, white Gaussian noise, seed {seed}",
+    },
+}
+
+
+def plot(H, x, lang):
     """
     (a) 元とぼかした像  (b)(c)(d) ノイズ1%・3%・5%で戻した結果
     (e) ぼかしの行列の特異値  (f) ノイズの割合と誤差
+
+    引数：
+        lang : "ja" か "en"。図の中身は同じで、文字だけが変わる
     """
+    t = TEXT[lang]
+    # 日本語版と英語版で同じ乱数の結果を描くため、図ごとに種を固定し直す
+    rng = np.random.default_rng(SEED)
     pixels = np.arange(N_PIXELS)
     fig, axes = plt.subplots(2, 3, figsize=(14, 8))
 
     # (a) 元とぼかした像
     ax = axes[0, 0]
-    ax.step(pixels, x, where="mid", color="black", label="original x")
-    ax.plot(pixels, H @ x, "o-", color="tab:blue", label="blurred Hx (no noise)")
-    ax.set_title("(a) original and blurred")
+    ax.step(pixels, x, where="mid", color="black", label=t["original"])
+    ax.plot(pixels, H @ x, "o-", color="tab:blue", label=t["blurred"])
+    ax.set_title(t["title_a"])
+    ax.set_xlabel(t["pixel"])
     ax.legend(fontsize=8)
+    ax.grid(True, alpha=0.3)
 
     # (b)(c)(d) 戻した結果(1回分)
-    for ax, level in zip([axes[0, 1], axes[0, 2], axes[1, 0]], [0.01, 0.03, 0.05]):
+    for ax, panel, level in zip([axes[0, 1], axes[0, 2], axes[1, 0]], "bcd", [0.01, 0.03, 0.05]):
         y, noise_std = observe(H, x, level, rng)
         x_hat = deconvolve(H, y)
-        ax.step(pixels, x, where="mid", color="black", label="original x")
-        ax.plot(pixels, y, ".", color="tab:blue", label="observed y")
-        ax.plot(pixels, x_hat, "o-", color="tab:red", label="recovered H⁻¹y")
+        ax.step(pixels, x, where="mid", color="black", label=t["original"])
+        ax.plot(pixels, y, ".", color="tab:blue", label=t["observed"])
+        ax.plot(pixels, x_hat, "o-", color="tab:red", label=t["recovered"])
         err = predict_error_std(H, noise_std)
-        ax.set_title(f"({'bcd'[[0.01, 0.03, 0.05].index(level)]}) noise {level:.0%}  "
-                     f"(predicted error σ = {err:.2f})")
+        ax.set_title(t["title_bcd"].format(panel=panel, level=level, err=err))
         ax.set_ylim(-1.5, 3.0)
+        ax.set_xlabel(t["pixel"])
         ax.legend(fontsize=8, loc="upper left")
-    for ax in [axes[0, 1], axes[0, 2], axes[1, 0]]:
-        ax.set_xlabel("pixel")
+        ax.grid(True, alpha=0.3)
 
     # (e) 特異値: 小さい成分ほど、戻すときに大きく割られる
     ax = axes[1, 1]
     s = np.linalg.svd(H, compute_uv=False)
     ax.semilogy(np.arange(1, len(s) + 1), s, "o-", color="tab:purple")
-    ax.set_title("(e) singular values of H\n(noise in each mode is amplified by 1/s)")
-    ax.set_xlabel("mode (smooth → fine)")
-    ax.set_ylabel("singular value s")
+    ax.set_title(t["title_e"])
+    ax.set_xlabel(t["mode"])
+    ax.set_ylabel(t["singular"])
     ax.grid(True, alpha=0.3, which="both")
 
     # (f) ノイズの割合と誤差: 理論の直線と乱数の測定
@@ -236,28 +292,25 @@ def plot(H, x, rng):
     levels = np.array(NOISE_LEVELS)
     predicted = [predict_error_std(H, lv * (H @ x).mean()) for lv in levels]
     measured = [measure_error_std(H, x, lv, 1000, rng)[0] for lv in levels]
-    ax.plot(levels * 100, predicted, "-", color="gray", label="theory  σ·sqrt(tr((HᵀH)⁻¹)/N)")
-    ax.plot(levels * 100, measured, "o", color="tab:red", label="measured (1000 trials)")
-    ax.axhline(x.mean(), color="black", ls=":", label="mean brightness (SNR_R = 1)")
-    ax.set_title("(f) error of the recovered map")
-    ax.set_xlabel("noise (% of mean observed brightness)")
-    ax.set_ylabel("error std")
+    ax.plot(levels * 100, predicted, "-", color="gray", label=t["theory"])
+    ax.plot(levels * 100, measured, "o", color="tab:red", label=t["measured"])
+    ax.axhline(x.mean(), color="black", ls=":", label=t["mean"])
+    ax.set_title(t["title_f"])
+    ax.set_xlabel(t["noise_axis"])
+    ax.set_ylabel(t["error_axis"])
     ax.legend(fontsize=8)
     ax.grid(True, alpha=0.3)
 
-    for ax in axes.flat:
-        if ax not in (axes[1, 1], axes[1, 2]):
-            ax.grid(True, alpha=0.3)
-
     fig.suptitle(
-        f"1D deconvolution without regularization — {N_PIXELS} pixels, Gaussian blur σ = {BLUR_SIGMA} px, "
-        f"cond(H) = {np.linalg.cond(H):.0f}, white Gaussian noise, seed {SEED}",
+        t["suptitle"].format(n=N_PIXELS, sigma=BLUR_SIGMA, cond=np.linalg.cond(H), seed=SEED),
         fontsize=11,
     )
     fig.tight_layout()
-    os.makedirs(os.path.dirname(FIG_PATH), exist_ok=True)
-    fig.savefig(FIG_PATH, dpi=150)
-    print(f"図を保存: {os.path.normpath(FIG_PATH)}")
+    path = FIG_PATH.format(lang=lang)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    fig.savefig(path, dpi=150)
+    plt.close(fig)
+    print(f"図を保存: {os.path.normpath(path)}")
 
 
 # ============================================================
@@ -271,6 +324,7 @@ if __name__ == "__main__":
 
     ok1 = check_noiseless(H, x)
     ok2 = print_table(H, x, rng)
-    plot(H, x, rng)
+    for lang in ["ja", "en"]:
+        plot(H, x, lang)
 
     print(f"\n確かめ: {'全部OK' if ok1 and ok2 else 'NGあり'}")
