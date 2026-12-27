@@ -13,6 +13,7 @@ C5-P1 ① 1次元で「ぼかして、戻す」
 
 実行:  .venv/bin/python p1/deconv_1d.py
 出力:  figures/p1_deconv_1d_ja.png(日本語)、figures/p1_deconv_1d_en.png(英語)
+       figures/p1_deconv_1d_gray_ja.png、_gray_en.png(数字を灰色の帯にした図)
 """
 
 import os
@@ -314,6 +315,72 @@ def plot(H, x, lang):
 
 
 # ============================================================
+# 灰色の帯の図: 数字を明るさ(黒 0 〜 白 1.5)にして並べる
+# ============================================================
+
+GRAY_PATH = os.path.join(os.path.dirname(__file__), "..", "figures", "p1_deconv_1d_gray_{lang}.png")
+GRAY_MAX = 1.5   # この明るさを白にする。0 より暗い値は黒、1.5 より明るい値は白に張り付く
+
+GRAY_TEXT = {
+    "ja": {
+        "rows": ["元の惑星 x", "観測(ノイズなし)", "観測(ノイズ 1%)", "戻した地図(ノイズ 1%)",
+                 "観測(ノイズ 5%)", "戻した地図(ノイズ 5%)"],
+        "pixel": "画素",
+        "title": "数字を灰色の濃さにした図(黒 = 0、白 = {vmax})。マスの数字が明るさ",
+        "note": "0 より小さい値と {vmax} より大きい値は、黒と白に張り付けて描いた(数字はそのまま)。"
+                "乱数は (b)・(d) と同じ。{n}画素、ガウスのぼかし σ = {sigma}画素、フィルタなし",
+    },
+    "en": {
+        "rows": ["original x", "observed (no noise)", "observed (noise 1%)", "recovered (noise 1%)",
+                 "observed (noise 5%)", "recovered (noise 5%)"],
+        "pixel": "pixel",
+        "title": "Values shown as gray levels (black = 0, white = {vmax}); numbers are the brightness",
+        "note": "Values below 0 or above {vmax} are drawn as black or white (numbers unchanged). "
+                "Same noise as panels (b) and (d). {n} pixels, Gaussian blur σ = {sigma} px, no filter",
+    },
+}
+
+
+def plot_gray(H, x, lang):
+    """
+    20画素の数字を灰色の帯にして、上から
+    元の惑星 / 観測(ノイズなし) / 観測と戻した地図(1%) / 観測と戻した地図(5%) を並べる。
+    """
+    t = GRAY_TEXT[lang]
+    # plot() と同じ順に乱数を引く(1% → 3% → 5%)。3% は描かないが、引く順をそろえて同じノイズにする
+    rng = np.random.default_rng(SEED)
+    y1, _ = observe(H, x, 0.01, rng)
+    observe(H, x, 0.03, rng)
+    y5, _ = observe(H, x, 0.05, rng)
+    rows = [x, H @ x, y1, deconvolve(H, y1), y5, deconvolve(H, y5)]
+
+    fig, axes = plt.subplots(len(rows), 1, figsize=(13, 7.2))
+    for ax, name, v in zip(axes, t["rows"], rows):
+        ax.imshow(v[None, :], cmap="gray", vmin=0, vmax=GRAY_MAX, aspect="auto",
+                  extent=(-0.5, N_PIXELS - 0.5, 0, 1))
+        for k, val in enumerate(v):
+            # 明るいマスには黒い字、暗いマスには白い字
+            color = "black" if val > GRAY_MAX * 0.55 else "white"
+            ax.text(k, 0.5, f"{val:.2f}", ha="center", va="center", fontsize=9, color=color)
+        ax.set_yticks([])
+        ax.set_ylabel(name, rotation=0, ha="right", va="center", fontsize=11)
+        ax.set_xticks(range(N_PIXELS))
+        ax.tick_params(axis="x", labelsize=8, length=0)
+        # 画素の境目に細い線
+        for k in range(1, N_PIXELS):
+            ax.axvline(k - 0.5, color="tab:gray", lw=0.4)
+    axes[-1].set_xlabel(t["pixel"])
+    fig.suptitle(t["title"].format(vmax=GRAY_MAX), fontsize=12)
+    fig.text(0.5, 0.01, t["note"].format(vmax=GRAY_MAX, n=N_PIXELS, sigma=BLUR_SIGMA),
+             ha="center", fontsize=9, color="dimgray")
+    fig.tight_layout(rect=(0, 0.03, 1, 1))
+    path = GRAY_PATH.format(lang=lang)
+    fig.savefig(path, dpi=150)
+    plt.close(fig)
+    print(f"図を保存: {os.path.normpath(path)}")
+
+
+# ============================================================
 # メイン実行
 # ============================================================
 
@@ -326,5 +393,6 @@ if __name__ == "__main__":
     ok2 = print_table(H, x, rng)
     for lang in ["ja", "en"]:
         plot(H, x, lang)
+        plot_gray(H, x, lang)
 
     print(f"\n確かめ: {'全部OK' if ok1 and ok2 else 'NGあり'}")
