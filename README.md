@@ -22,7 +22,7 @@ Every figure in this repository states its conditions (distance, pixel count, SN
 
 ## Status / 現在地
 
-Phase 5-1 ①, not started. See [`進捗報告書.md`](進捗報告書.md).
+See [`進捗報告書.md`](進捗報告書.md) (in Japanese). / 進捗は [`進捗報告書.md`](進捗報告書.md) を見る。
 
 ## Requirements
 
