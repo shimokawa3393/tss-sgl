@@ -20,10 +20,6 @@ SGLのぼけ方は遠くでも $1/\rho$ でしか弱まらないので、1点で
 Every figure in this repository states its conditions (distance, pixel count, SNR, noise model).
 図には必ず条件(距離・画素数・SN比・ノイズの種類)を付ける。
 
-## Status / 現在地
-
-See [`進捗報告書.md`](進捗報告書.md) (in Japanese). / 進捗は [`進捗報告書.md`](進捗報告書.md) を見る。
-
 ## Requirements
 
 Python 3, NumPy, SciPy, matplotlib.
