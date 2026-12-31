@@ -5,9 +5,9 @@ Image reconstruction for the solar gravitational lens (SGL).
 
 ## What this is / これは何か
 
-The SGL blurs an exoplanet's image with a point-spread function whose tail falls off only as $1/\rho$, so every measurement mixes light from the whole planet. Recovering the map is an inverse problem: deconvolution under very low signal-to-noise.
+The SGL blurs an exoplanet's image with a point-spread function whose tail falls off only as `1/ρ`, so every measurement mixes light from the whole planet. Recovering the map is an inverse problem: deconvolution under very low signal-to-noise.
 
-SGLのぼけ方は遠くでも $1/\rho$ でしか弱まらないので、1点で測る明るさには惑星全体の光が混ざる。そこから地図を戻すのは、SN比のとても低い条件でのデコンボリューション(逆問題)になる。
+SGLのぼけ方は遠くでも `1/ρ` でしか弱まらないので、1点で測る明るさには惑星全体の光が混ざる。そこから地図を戻すのは、SN比のとても低い条件でのデコンボリューション(逆問題)になる。
 
 ## Plan / 進め方
 
