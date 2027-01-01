@@ -10,8 +10,8 @@ C5-P1 ② SGL のぼけ方を書き、64×64 の架空の惑星をぼかす(戻�
 K, E は第1種・第2種の完全楕円積分。元になるのは、SGL の像の明るさが(細かい縞をならすと)
 1/ρ で薄れること。それを望遠鏡の丸い口で平均したものが μ になる。
 
-実行:  .venv/bin/python p1/sgl_blur.py
-出力:  figures/p1_sgl_blur_ja.png(日本語)、figures/p1_sgl_blur_en.png(英語)
+実行:  .venv/bin/python phase1/sgl_blur.py
+出力:  figures/phase1_sgl_blur_ja.png(日本語)、figures/phase1_sgl_blur_en.png(英語)
 """
 
 import os
@@ -36,7 +36,7 @@ PIXEL = IMAGE_DIAMETER / N   # 画素の間隔 (m)
 GAUSS_SIGMA = 1.0       # 比べるガウスのぼかしの幅(画素)。①と同じ
 SEED = 3                # 架空の惑星の模様の種
 
-FIG_PATH = os.path.join(os.path.dirname(__file__), "..", "figures", "p1_sgl_blur_{lang}.png")
+FIG_PATH = os.path.join(os.path.dirname(__file__), "..", "figures", "phase1_sgl_blur_{lang}.png")
 
 
 # ============================================================

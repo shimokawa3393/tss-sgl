@@ -8,8 +8,8 @@ C5-P1 ② SGL でぼけた惑星を、逆算で戻す(ノイズなし)
 
 同じ H で撮って戻すので、これは「式の上で戻せるか」の確かめ。実力の評価ではない。
 
-実行:  .venv/bin/python p1/sgl_deconv.py
-出力:  figures/p1_sgl_deconv_ja.png(日本語)、figures/p1_sgl_deconv_en.png(英語)
+実行:  .venv/bin/python phase1/sgl_deconv.py
+出力:  figures/phase1_sgl_deconv_ja.png(日本語)、figures/phase1_sgl_deconv_en.png(英語)
 """
 
 import os
@@ -20,7 +20,7 @@ from scipy.signal import fftconvolve
 
 from sgl_blur import APERTURE, IMAGE_DIAMETER, N, PIXEL, SEED, make_kernel, make_planet
 
-FIG_PATH = os.path.join(os.path.dirname(__file__), "..", "figures", "p1_sgl_deconv_{lang}.png")
+FIG_PATH = os.path.join(os.path.dirname(__file__), "..", "figures", "phase1_sgl_deconv_{lang}.png")
 
 
 def make_blur_matrix(kernel, n):

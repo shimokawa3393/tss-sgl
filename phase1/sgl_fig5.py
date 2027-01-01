@@ -12,8 +12,8 @@ K = 0 がフィルタなし。K は論文と同じく、手で動かして選ぶ
 論文は端の扱いを書いていないが、図4の条件ではこの扱いで論文の SNR_R に近い値になる。
 同じ式で撮って同じ式で戻すので、本物の望遠鏡で同じ画質が出るという意味ではない。
 
-実行:  .venv/bin/python p1/sgl_fig5.py
-出力:  figures/p1_sgl_fig5_ja.png(日本語)、figures/p1_sgl_fig5_en.png(英語)
+実行:  .venv/bin/python phase1/sgl_fig5.py
+出力:  figures/phase1_sgl_fig5_ja.png(日本語)、figures/phase1_sgl_fig5_en.png(英語)
 """
 
 import os
@@ -33,7 +33,7 @@ SNR_C = 50
 NOISE_SEED = 0
 STRENGTHS = {"A": 1.0, "B": 30.0, "C": 1000.0}   # 見比べるフィルタの強さ K
 
-FIG_PATH = os.path.join(os.path.dirname(__file__), "..", "figures", "p1_sgl_fig5_{lang}.png")
+FIG_PATH = os.path.join(os.path.dirname(__file__), "..", "figures", "phase1_sgl_fig5_{lang}.png")
 
 
 def make_detailed_planet(n, seed):

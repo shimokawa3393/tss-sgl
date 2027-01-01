@@ -5,8 +5,8 @@ C5-P1 ③ の入口: 「面積」と「中心の1点」のどちらが、本物�
 その全部から来る光を足したものを「本物の観測」とする。それを2つの式で戻して、元の惑星と比べる。
 ノイズは足さない(式の違いだけを見る)。
 
-実行:  .venv/bin/python p1/sgl_which_is_real.py
-出力:  figures/p1_sgl_which_is_real_ja.png(日本語)、figures/p1_sgl_which_is_real_en.png(英語)
+実行:  .venv/bin/python phase1/sgl_which_is_real.py
+出力:  figures/phase1_sgl_which_is_real_ja.png(日本語)、figures/phase1_sgl_which_is_real_en.png(英語)
 """
 
 import os
@@ -24,7 +24,7 @@ FINE_CHECK = 9       # 刻み方を変えても答えが同じかを確かめる
 PLANET_SEED = 3
 WHITE = 1.5
 
-FIG_PATH = os.path.join(os.path.dirname(__file__), "..", "figures", "p1_sgl_which_is_real_{lang}.png")
+FIG_PATH = os.path.join(os.path.dirname(__file__), "..", "figures", "phase1_sgl_which_is_real_{lang}.png")
 
 
 def smooth_planet(n_fine, seed=PLANET_SEED):

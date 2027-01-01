@@ -10,8 +10,8 @@ SN比は論文と同じ「平均の明るさ ÷ ノイズ(誤差)の標準偏差
 同じ式で撮って同じ式で戻すので、本物の望遠鏡で同じ画質が出るという意味ではない
 (sgl_which_is_real.py を参照)。
 
-実行:  .venv/bin/python p1/sgl_fig4.py
-出力:  figures/p1_sgl_fig4_ja.png(日本語)、figures/p1_sgl_fig4_en.png(英語)
+実行:  .venv/bin/python phase1/sgl_fig4.py
+出力:  figures/phase1_sgl_fig4_ja.png(日本語)、figures/phase1_sgl_fig4_en.png(英語)
 """
 
 import os
@@ -30,7 +30,7 @@ SNR_C = 50
 NOISE_SEED = 0
 N_TRIALS = 20        # 誤差の倍率を測るために乱数で試す回数
 
-FIG_PATH = os.path.join(os.path.dirname(__file__), "..", "figures", "p1_sgl_fig4_{lang}.png")
+FIG_PATH = os.path.join(os.path.dirname(__file__), "..", "figures", "phase1_sgl_fig4_{lang}.png")
 
 
 def make_blur(kernel, n):

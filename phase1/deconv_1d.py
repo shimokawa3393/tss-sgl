@@ -11,9 +11,9 @@ C5-P1 ① 1次元で「ぼかして、戻す」
 その倍率は理論で出せる(下の predict_error_std)。乱数で何千回も試した値と
 理論が一致することを、このスクリプトの確かめにする。
 
-実行:  .venv/bin/python p1/deconv_1d.py
-出力:  figures/p1_deconv_1d_ja.png(日本語)、figures/p1_deconv_1d_en.png(英語)
-       figures/p1_deconv_1d_gray_ja.png、_gray_en.png(数字を灰色の帯にした図)
+実行:  .venv/bin/python phase1/deconv_1d.py
+出力:  figures/phase1_deconv_1d_ja.png(日本語)、figures/phase1_deconv_1d_en.png(英語)
+       figures/phase1_deconv_1d_gray_ja.png、_gray_en.png(数字を灰色の帯にした図)
 """
 
 import os
@@ -35,7 +35,7 @@ NOISE_LEVELS = [0.01, 0.02, 0.03, 0.04, 0.05]   # ノイズ(観測の平均の�
 N_TRIALS = 5000         # 乱数で試す回数
 SEED = 0                # 乱数の種(同じ図が毎回出るように固定)
 
-FIG_PATH = os.path.join(os.path.dirname(__file__), "..", "figures", "p1_deconv_1d_{lang}.png")
+FIG_PATH = os.path.join(os.path.dirname(__file__), "..", "figures", "phase1_deconv_1d_{lang}.png")
 
 
 # ============================================================
@@ -318,7 +318,7 @@ def plot(H, x, lang):
 # 灰色の帯の図: 数字を明るさ(黒 0 〜 白 1.5)にして並べる
 # ============================================================
 
-GRAY_PATH = os.path.join(os.path.dirname(__file__), "..", "figures", "p1_deconv_1d_gray_{lang}.png")
+GRAY_PATH = os.path.join(os.path.dirname(__file__), "..", "figures", "phase1_deconv_1d_gray_{lang}.png")
 GRAY_MAX = 1.5   # この明るさを白にする。0 より暗い値は黒、1.5 より明るい値は白に張り付く
 
 GRAY_TEXT = {

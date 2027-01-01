@@ -9,8 +9,8 @@ FFT をそのまま使うと、画面の右端と左端、上端と下端がつ�
 
 条件は図4と同じ: 128×128、口径1m、SNR_C 50、フィルタなし、中心の1点。
 
-実行:  .venv/bin/python p1/sgl_edges.py
-出力:  figures/p1_sgl_edges_ja.png(日本語)、figures/p1_sgl_edges_en.png(英語)
+実行:  .venv/bin/python phase1/sgl_edges.py
+出力:  figures/phase1_sgl_edges_ja.png(日本語)、figures/phase1_sgl_edges_en.png(英語)
 """
 
 import os
@@ -27,7 +27,7 @@ from sgl_point_vs_area import make_point_kernel
 N = 128
 PAPER = 4.1          # 論文の図4の SNR_R
 
-FIG_PATH = os.path.join(os.path.dirname(__file__), "..", "figures", "p1_sgl_edges_{lang}.png")
+FIG_PATH = os.path.join(os.path.dirname(__file__), "..", "figures", "phase1_sgl_edges_{lang}.png")
 
 
 def open_edges(planet, width):

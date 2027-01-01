@@ -7,8 +7,8 @@ C5-P1 ③ の入口: ぼけを画素の「面積」で計算するのと、「�
 それぞれの行列でぼかし、同じ割合のノイズを足し、それぞれ同じ行列で戻す。
 「自分の式で撮って、自分の式で戻す」比較なので、どちらが本物の惑星に近いかの評価ではない。
 
-実行:  .venv/bin/python p1/sgl_point_vs_area.py
-出力:  figures/p1_sgl_point_vs_area_ja.png(日本語)、figures/p1_sgl_point_vs_area_en.png(英語)
+実行:  .venv/bin/python phase1/sgl_point_vs_area.py
+出力:  figures/phase1_sgl_point_vs_area_ja.png(日本語)、figures/phase1_sgl_point_vs_area_en.png(英語)
 """
 
 import os
@@ -25,7 +25,7 @@ NOISE_SEED = 0
 N_TRIALS = 200       # 理論と比べるために乱数で試す回数
 WHITE = 1.5          # この明るさ(雲)を白にする
 
-FIG_PATH = os.path.join(os.path.dirname(__file__), "..", "figures", "p1_sgl_point_vs_area_{lang}.png")
+FIG_PATH = os.path.join(os.path.dirname(__file__), "..", "figures", "phase1_sgl_point_vs_area_{lang}.png")
 
 
 def make_point_kernel(n, pixel, d):

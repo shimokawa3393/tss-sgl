@@ -4,8 +4,8 @@ C5-P1 ② ノイズの量を変えて戻し、どこで大陸が見えなくな�
 ノイズの模様は全部同じで、大きさだけを変える。1% の絵は sgl_noise.py と同じ結果になる。
 目で見た印象のほかに、「海か大陸か」を1画素ずつ当てられた割合も出す(でたらめに答えると約50%)。
 
-実行:  .venv/bin/python p1/sgl_noise_sweep.py
-出力:  figures/p1_sgl_noise_sweep_ja.png(日本語)、figures/p1_sgl_noise_sweep_en.png(英語)
+実行:  .venv/bin/python phase1/sgl_noise_sweep.py
+出力:  figures/phase1_sgl_noise_sweep_ja.png(日本語)、figures/phase1_sgl_noise_sweep_en.png(英語)
 """
 
 import os
@@ -24,7 +24,7 @@ SEA, LAND = 0.3, 1.0
 BORDER = (SEA + LAND) / 2   # これより明るければ大陸、暗ければ海と答える
 N_TRIALS = 100              # 当てた割合を確かめるために乱数で試す回数
 
-FIG_PATH = os.path.join(os.path.dirname(__file__), "..", "figures", "p1_sgl_noise_sweep_{lang}.png")
+FIG_PATH = os.path.join(os.path.dirname(__file__), "..", "figures", "phase1_sgl_noise_sweep_{lang}.png")
 
 TEXT = {
     "ja": {

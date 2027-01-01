@@ -7,8 +7,8 @@ C5-P1 ② SGL でぼけた惑星にノイズを足して、逆算で戻す(フ�
 ノイズは白色ガウス。標準偏差 = 割合 × (ぼけた像の平均の明るさ)。①と同じ決め方。
 誤差の理論値は ①と同じ σ·sqrt(tr((HᵀH)⁻¹)/N)。
 
-実行:  .venv/bin/python p1/sgl_noise.py
-出力:  figures/p1_sgl_noise_ja.png(日本語)、figures/p1_sgl_noise_en.png(英語)
+実行:  .venv/bin/python phase1/sgl_noise.py
+出力:  figures/phase1_sgl_noise_ja.png(日本語)、figures/phase1_sgl_noise_en.png(英語)
 """
 
 import os
@@ -26,7 +26,7 @@ N_TRIALS = 300          # 理論と比べるために乱数で試す回数
 NOISE_SEED = 0
 WHITE = 1.5             # この明るさ(雲)を白にする。0 より暗い値は黒、これより明るい値は白に張り付く
 
-FIG_PATH = os.path.join(os.path.dirname(__file__), "..", "figures", "p1_sgl_noise_{lang}.png")
+FIG_PATH = os.path.join(os.path.dirname(__file__), "..", "figures", "phase1_sgl_noise_{lang}.png")
 
 TEXT = {
     "ja": {
